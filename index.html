@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MetricHive — Open-Source Product Analytics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #f7a501;
+      --primary-pressed: #dd9001;
+      --primary-active: #b17816;
+      --on-primary: #23251d;
+      --ink: #23251d;
+      --body: #4d4f46;
+      --charcoal: #33342d;
+      --mute: #6c6e63;
+      --ash: #9b9c92;
+      --stone: #b6b7af;
+      --hairline: #bfc1b7;
+      --hairline-soft: #dcdfd2;
+      --on-dark: #ffffff;
+      --canvas: #eeefe9;
+      --surface-soft: #e5e7e0;
+      --surface-card: #ffffff;
+      --surface-doc: #fcfcfa;
+      --surface-dark: #23251d;
+      --link-blue: #1d4ed8;
+      --link-teal: #1078a3;
+      --accent-blue: #2c84e0;
+      --accent-blue-soft: #dceaf6;
+      --accent-red: #cd4239;
+      --accent-red-soft: #f7d6d3;
+      --accent-green: #2c8c66;
+      --accent-green-soft: #d9eddf;
+      --accent-purple: #7c44a6;
+      --accent-purple-soft: #e7d8ee;
+      --focus-ring: rgba(59,130,246,0.5);
+
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', monospace;
+
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 8px;
+      --radius-full: 9999px;
+
+      --space-xxs: 2px;
+      --space-xs: 4px;
+      --space-sm: 8px;
+      --space-md: 12px;
+      --space-lg: 16px;
+      --space-xl: 24px;
+      --space-xxl: 32px;
+      --space-section: 80px;
+    }
+
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--body);
+      background: var(--canvas);
+    }
+
+    img { max-width: 100%; display: block; }
+    a { text-decoration: none; color: inherit; }
+    button { border: none; background: none; cursor: pointer; font-family: inherit; }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--space-xl);
+    }
+
+    /* === PRIMARY NAV === */
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--canvas);
+      height: 56px;
+      display: flex;
+      align-items: center;
+    }
+
+    .top-nav .container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xxl);
+    }
+
+    .wordmark {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .wordmark svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xl);
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      padding: var(--space-sm) 0;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .nav-search {
+      color: var(--mute);
+      padding: var(--space-sm);
+    }
+
+    .nav-login {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      padding: var(--space-sm) var(--space-md);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      padding: 8px 16px;
+      height: 40px;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-primary:active {
+      background: var(--primary-pressed);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-soft);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      padding: 8px 16px;
+      height: 40px;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-tertiary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.5;
+      padding: 8px 12px;
+      border-radius: var(--radius-md);
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: var(--space-xs);
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 1px;
+    }
+
+    /* === HEDGEHOG ILLUSTRATION === */
+    .hedgehog {
+      display: inline-block;
+    }
+
+    .hedgehog-sm svg { width: 60px; height: 60px; }
+    .hedgehog-md svg { width: 100px; height: 100px; }
+    .hedgehog-lg svg { width: 160px; height: 160px; }
+
+    /* === HERO === */
+    .hero {
+      padding: var(--space-section) 0;
+    }
+
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xxl);
+      align-items: center;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+    }
+
+    .hero-eyebrow {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.71;
+      color: var(--mute);
+    }
+
+    .hero h1 {
+      font-family: var(--font-sans);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: var(--body);
+      max-width: 520px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-code-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+      width: 100%;
+    }
+
+    .hero-code-card pre {
+      background: var(--surface-dark);
+      color: var(--on-dark);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.43;
+      padding: var(--space-lg) var(--space-xl);
+      border-radius: var(--radius-md);
+      overflow-x: auto;
+    }
+
+    .hero-code-card code .kw { color: #2c84e0; }
+    .hero-code-card code .str { color: #2c8c66; }
+    .hero-code-card code .num { color: #7c44a6; }
+    .hero-code-card code .fn { color: #f7a501; }
+
+    .hero-hedgehog {
+      position: absolute;
+      bottom: -30px;
+      right: -20px;
+    }
+
+    /* === LOGO WALL === */
+    .logo-wall {
+      padding: var(--space-section) 0;
+    }
+
+    .logo-wall-label {
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--mute);
+      margin-bottom: var(--space-xxl);
+    }
+
+    .logo-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: var(--space-xxl);
+      flex-wrap: wrap;
+    }
+
+    .logo-item {
+      color: var(--ash);
+      font-size: 16px;
+      font-weight: 500;
+      padding: var(--space-lg);
+      opacity: 0.7;
+    }
+
+    /* === FEATURES === */
+    .features {
+      padding: var(--space-section) 0;
+    }
+
+    .section-label {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.5;
+      text-transform: uppercase;
+      color: var(--body);
+      margin-bottom: var(--space-md);
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.33;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+      margin-bottom: var(--space-section);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-lg);
+    }
+
+    .feature-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .feature-card-hedgehog {
+      align-self: flex-start;
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-sans);
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1.56;
+      color: var(--ink);
+    }
+
+    .feature-card p {
+      font-family: var(--font-sans);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.71;
+      color: var(--body);
+    }
+
+    /* === HIGHLIGHTED FEATURE === */
+    .highlight {
+      padding: var(--space-section) 0;
+    }
+
+    .highlight-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+    }
+
+    .highlight-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-xl);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .highlight-card h3 {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .highlight-card p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--body);
+    }
+
+    .highlight-card .hedgehog {
+      position: absolute;
+      top: var(--space-xl);
+      right: var(--space-xl);
+    }
+
+    .highlight-card pre {
+      background: var(--surface-dark);
+      color: var(--on-dark);
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.43;
+      padding: var(--space-lg) var(--space-xl);
+      border-radius: var(--radius-md);
+      margin-top: auto;
+    }
+
+    .highlight-card pre .kw { color: #2c84e0; }
+    .highlight-card pre .str { color: #2c8c66; }
+    .highlight-card pre .num { color: #7c44a6; }
+    .highlight-card pre .cm { color: var(--mute); }
+
+    .highlight-hedgehog-right .hedgehog {
+      right: var(--space-xl);
+      top: var(--space-xl);
+    }
+
+    /* === STATS === */
+    .stats {
+      padding: var(--space-section) 0;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xl);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .stat-label {
+      font-size: 16px;
+      color: var(--mute);
+      margin-top: var(--space-xs);
+    }
+
+    /* === PRICING === */
+    .pricing {
+      padding: var(--space-section) 0;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-xl);
+    }
+
+    .pricing-card {
+      background: var(--surface-card);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      padding: var(--space-xxl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .pricing-card.featured {
+      border: 2px solid var(--primary);
+      position: relative;
+    }
+
+    .pricing-card.featured::before {
+      content: 'Most popular';
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.33;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+    }
+
+    .pricing-price {
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .pricing-price small {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--mute);
+    }
+
+    .pricing-desc {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--body);
+    }
+
+    .pricing-card .btn-primary {
+      width: 100%;
+    }
+
+    .plan-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .plan-features li {
+      font-size: 15px;
+      color: var(--body);
+      line-height: 1.71;
+      padding-left: var(--space-xl);
+      position: relative;
+    }
+
+    .plan-features li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 7px;
+      width: 12px;
+      height: 12px;
+      background: var(--accent-green);
+      border-radius: 50%;
+    }
+
+    /* === CTA BANNER === */
+    .cta-banner {
+      padding: var(--space-section) 0;
+    }
+
+    .cta-banner-inner {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-xl);
+    }
+
+    .cta-banner-inner h2 {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.33;
+      letter-spacing: -0.6px;
+      color: var(--ink);
+    }
+
+    .cta-banner-inner p {
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--body);
+      max-width: 520px;
+    }
+
+    .cta-banner-inner .btn-primary {
+      padding: 8px 24px;
+    }
+
+    /* === FOOTER === */
+    .footer {
+      background: var(--canvas);
+      border-top: 1px solid var(--hairline);
+      padding: var(--space-xxl) var(--space-xl) var(--space-xxl);
+    }
+
+    .footer .container {
+      padding: 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: var(--space-xxl);
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.33;
+      text-transform: uppercase;
+      color: var(--body);
+      margin-bottom: var(--space-lg);
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .footer-col a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--mute);
+      line-height: 1.43;
+    }
+
+    .footer-bottom {
+      margin-top: var(--space-xxl);
+      padding-top: var(--space-xl);
+      border-top: 1px solid var(--hairline-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-bottom-left {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+    }
+
+    .footer-wordmark {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .footer-copyright {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.33;
+      text-transform: uppercase;
+      color: var(--mute);
+    }
+
+    .footer-bottom-right {
+      display: flex;
+      gap: var(--space-lg);
+    }
+
+    .footer-bottom-right a {
+      font-size: 14px;
+      color: var(--mute);
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 1024px) {
+      .features-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero .container {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        order: -1;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero h1 {
+        font-size: 28px;
+      }
+
+      .hero-sub {
+        font-size: 16px;
+      }
+
+      .hero-ctas {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .highlight-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-xxl);
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-title {
+        font-size: 20px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: var(--space-md);
+        text-align: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="top-nav">
+    <div class="container">
+      <div class="nav-left">
+        <a href="#" class="wordmark">
+          <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="12" fill="#f7a501"/>
+            <circle cx="14" cy="14" r="8" fill="#23251d"/>
+            <circle cx="14" cy="10" r="3" fill="#f7a501"/>
+            <path d="M10 17 Q14 22 18 17" stroke="#eeefe9" stroke-width="1.5" fill="none"/>
+          </svg>
+          MetricHive
+        </a>
+        <ul class="nav-links">
+          <li><a href="#features">Features</a></li>
+          <li><a href="#docs">Docs</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#community">Community</a></li>
+        </ul>
+      </div>
+      <div class="nav-right">
+        <button class="nav-search" aria-label="Search">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="7" cy="7" r="4.5"/>
+            <path d="M10.5 10.5L14 14"/>
+          </svg>
+        </button>
+        <button class="nav-login">Log in</button>
+        <a href="#" class="btn-primary">Get started — free</a>
+        <button class="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <p class="hero-eyebrow">OPEN-SOURCE PRODUCT ANALYTICS</p>
+        <h1>The new way to understand your product</h1>
+        <p class="hero-sub">MetricHive gives you product analytics, session recordings, feature flags, and experiments — all open-source and self-hostable.</p>
+        <div class="hero-ctas">
+          <a href="#" class="btn-primary">Get started — free</a>
+          <a href="#" class="btn-secondary">Talk to sales</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-code-card">
+          <pre><code><span class="cm"># track any event</span>
+<span class="kw">from</span> metrichive <span class="kw">import</span> MetricHive
+
+client = MetricHive(<span class="str">'phc_YOUR_KEY'</span>)
+client.capture(
+    <span class="str">'user_signed_up'</span>,
+    properties={<span class="str">'plan'</span>: <span class="str">'business'</span>}
+)
+
+<span class="cm"># query your data</span>
+results = client.query(<span class="str">'''
+  SELECT count(DISTINCT user_id)
+  FROM events
+  WHERE event = 'purchase_completed'
+'''</span>)
+print(results)  <span class="cm"># => 1423</span></code></pre>
+        </div>
+        <div class="hero-hedgehog hedgehog-md">
+          <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <ellipse cx="50" cy="55" rx="32" ry="28" fill="#6c6e63"/>
+            <ellipse cx="50" cy="50" rx="28" ry="24" fill="#4d4f46"/>
+            <circle cx="42" cy="44" r="3" fill="#23251d"/>
+            <circle cx="58" cy="44" r="3" fill="#23251d"/>
+            <circle cx="42" cy="43" r="1.5" fill="#eeefe9"/>
+            <circle cx="58" cy="43" r="1.5" fill="#eeefe9"/>
+            <ellipse cx="50" cy="54" rx="4" ry="3" fill="#23251d"/>
+            <path d="M28 40 Q32 28 40 18" stroke="#4d4f46" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M72 40 Q68 28 60 18" stroke="#4d4f46" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M22 55 Q16 58 14 64" stroke="#4d4f46" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M78 55 Q84 58 86 64" stroke="#4d4f46" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="50" cy="72" rx="18" ry="6" fill="#33342d"/>
+            <path d="M35 74 Q40 82 45 80 Q50 78 55 80 Q60 82 65 74" stroke="#33342d" stroke-width="2" fill="#23251d"/>
+            <rect x="38" y="36" width="6" height="8" rx="1" fill="#f7a501"/>
+            <rect x="56" y="36" width="6" height="8" rx="1" fill="#f7a501"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logo-wall">
+    <div class="container">
+      <p class="logo-wall-label">Trusted by engineering teams worldwide</p>
+      <div class="logo-row">
+        <span class="logo-item">Acme Corp</span>
+        <span class="logo-item">Globex</span>
+        <span class="logo-item">Initech</span>
+        <span class="logo-item">Massive</span>
+        <span class="logo-item">Umbrella</span>
+        <span class="logo-item">Wayne Enterprises</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="container">
+      <p class="section-label">UNDERSTAND PRODUCT USAGE</p>
+      <h2 class="section-title">Everything you need to build better products</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-card-hedgehog hedgehog-sm">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="30" cy="34" rx="18" ry="16" fill="#6c6e63"/>
+              <ellipse cx="30" cy="30" rx="16" ry="14" fill="#4d4f46"/>
+              <circle cx="24" cy="26" r="2" fill="#23251d"/>
+              <circle cx="36" cy="26" r="2" fill="#23251d"/>
+              <circle cx="24" cy="25" r="1" fill="#eeefe9"/>
+              <circle cx="36" cy="25" r="1" fill="#eeefe9"/>
+              <ellipse cx="30" cy="33" rx="3" ry="2" fill="#23251d"/>
+              <path d="M16 26 Q18 18 24 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M44 26 Q42 18 36 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="30" cy="44" rx="10" ry="4" fill="#33342d"/>
+              <rect x="22" x2="22" y="32" width="4" height="4" rx="1" fill="#f7a501"/>
+              <rect x="34" y="32" width="4" height="4" rx="1" fill="#f7a501"/>
+            </svg>
+          </div>
+          <h3>Product analytics</h3>
+          <p>Understand how users interact with your product through events, trends, and funnel analysis — all in real time.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-hedgehog hedgehog-sm">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="30" cy="34" rx="18" ry="16" fill="#6c6e63"/>
+              <ellipse cx="30" cy="30" rx="16" ry="14" fill="#4d4f46"/>
+              <circle cx="24" cy="26" r="2" fill="#23251d"/>
+              <circle cx="36" cy="26" r="2" fill="#23251d"/>
+              <circle cx="24" cy="25" r="1" fill="#eeefe9"/>
+              <circle cx="36" cy="25" r="1" fill="#eeefe9"/>
+              <ellipse cx="30" cy="33" rx="3" ry="2" fill="#23251d"/>
+              <path d="M16 26 Q18 18 24 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M44 26 Q42 18 36 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="30" cy="44" rx="10" ry="4" fill="#33342d"/>
+              <circle cx="30" cy="38" r="4" fill="#f7a501"/>
+              <circle cx="30" cy="38" r="1.5" fill="#23251d"/>
+            </svg>
+          </div>
+          <h3>Session recordings</h3>
+          <p>Watch real user sessions to see exactly where users struggle, hesitate, or drop off — no guesses needed.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-hedgehog hedgehog-sm">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="30" cy="34" rx="18" ry="16" fill="#6c6e63"/>
+              <ellipse cx="30" cy="30" rx="16" ry="14" fill="#4d4f46"/>
+              <circle cx="24" cy="26" r="2" fill="#23251d"/>
+              <circle cx="36" cy="26" r="2" fill="#23251d"/>
+              <circle cx="24" cy="25" r="1" fill="#eeefe9"/>
+              <circle cx="36" cy="25" r="1" fill="#eeefe9"/>
+              <ellipse cx="30" cy="33" rx="3" ry="2" fill="#23251d"/>
+              <path d="M16 26 Q18 18 24 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M44 26 Q42 18 36 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="30" cy="44" rx="10" ry="4" fill="#33342d"/>
+              <rect x="22" y="34" width="16" height="2" rx="1" fill="#f7a501"/>
+              <rect x="22" y="38" width="12" height="2" rx="1" fill="#f7a501"/>
+            </svg>
+          </div>
+          <h3>Feature flags</h3>
+          <p>Safely roll out features to segments of users, run A/B tests, and kill bad features instantly without a deploy.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-card-hedgehog hedgehog-sm">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="30" cy="34" rx="18" ry="16" fill="#6c6e63"/>
+              <ellipse cx="30" cy="30" rx="16" ry="14" fill="#4d4f46"/>
+              <circle cx="24" cy="26" r="2" fill="#23251d"/>
+              <circle cx="36" cy="26" r="2" fill="#23251d"/>
+              <circle cx="24" cy="25" r="1" fill="#eeefe9"/>
+              <circle cx="36" cy="25" r="1" fill="#eeefe9"/>
+              <ellipse cx="30" cy="33" rx="3" ry="2" fill="#23251d"/>
+              <path d="M16 26 Q18 18 24 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M44 26 Q42 18 36 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="30" cy="44" rx="10" ry="4" fill="#33342d"/>
+              <rect x="22" y="34" width="6" height="8" rx="1" fill="#f7a501"/>
+              <rect x="32" y="34" width="6" height="8" rx="1" fill="#f7a501"/>
+            </svg>
+          </div>
+          <h3>Experiments</h3>
+          <p>Run A/B tests and multivariate experiments with statistical rigor. Know what moves your metrics with confidence.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="highlight">
+    <div class="container">
+      <div class="highlight-grid">
+        <div class="highlight-card highlight-hedgehog-right">
+          <div class="hedgehog hedgehog-sm">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="30" cy="34" rx="18" ry="16" fill="#6c6e63"/>
+              <ellipse cx="30" cy="30" rx="16" ry="14" fill="#4d4f46"/>
+              <circle cx="24" cy="26" r="2" fill="#23251d"/>
+              <circle cx="36" cy="26" r="2" fill="#23251d"/>
+              <circle cx="24" cy="25" r="1" fill="#eeefe9"/>
+              <circle cx="36" cy="25" r="1" fill="#eeefe9"/>
+              <ellipse cx="30" cy="33" rx="3" ry="2" fill="#23251d"/>
+              <path d="M16 26 Q18 18 24 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M44 26 Q42 18 36 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="30" cy="44" rx="10" ry="4" fill="#33342d"/>
+              <circle cx="30" cy="36" r="3" fill="#f7a501"/>
+              <path d="M30 33 L30 36 L33 36" stroke="#23251d" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <h3>Funnel analysis that shows where you lose users</h3>
+          <p>Build funnels from any sequence of events. See conversion rates at every step and pinpoint exactly where users drop off.</p>
+          <pre><code><span class="kw">from</span> metrichive <span class="kw">import</span> Funnel
+
+funnel = Funnel(
+    steps=[<span class="str">'page_viewed'</span>, <span class="str">'signup_started'</span>,
+           <span class="str">'onboarding_completed'</span>, <span class="str">'first_action'</span>]
+)
+funnel.analyze(date_range=<span class="str">'last_30_days'</span>)
+<span class="cm"># Conversion: 100% → 62% → 34% → 28%</span></code></pre>
+        </div>
+        <div class="highlight-card highlight-hedgehog-right">
+          <div class="hedgehog hedgehog-sm">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="30" cy="34" rx="18" ry="16" fill="#6c6e63"/>
+              <ellipse cx="30" cy="30" rx="16" ry="14" fill="#4d4f46"/>
+              <circle cx="24" cy="26" r="2" fill="#23251d"/>
+              <circle cx="36" cy="26" r="2" fill="#23251d"/>
+              <circle cx="24" cy="25" r="1" fill="#eeefe9"/>
+              <circle cx="36" cy="25" r="1" fill="#eeefe9"/>
+              <ellipse cx="30" cy="33" rx="3" ry="2" fill="#23251d"/>
+              <path d="M16 26 Q18 18 24 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <path d="M44 26 Q42 18 36 16" stroke="#4d4f46" stroke-width="2" fill="none" stroke-linecap="round"/>
+              <ellipse cx="30" cy="44" rx="10" ry="4" fill="#33342d"/>
+              <rect x="25" y="32" width="4" height="8" rx="1" fill="#f7a501"/>
+              <rect x="31" y="32" width="4" height="8" rx="1" fill="#f7a501"/>
+            </svg>
+          </div>
+          <h3>Self-host or cloud — your data, your control</h3>
+          <p>Deploy MetricHive on your own infrastructure or use our managed cloud. All features are identical in both deployments.</p>
+          <pre><code><span class="cm"># Deploy with Docker</span>
+docker run -d \
+  --name metrichive \
+  -p 8000:8000 \
+  -e METRICHIVE_SECRET=<span class="str">'your-secret'</span> \
+  metrichive/server:latest
+
+<span class="cm"># Or use Helm for Kubernetes</span>
+helm install metrichive metrichive/metrichive \
+  --set postgresql.enabled=<span class="str">true</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="container">
+      <div class="stats-row">
+        <div class="stat">
+          <div class="stat-number">30k+</div>
+          <div class="stat-label">Companies using MetricHive</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">15M+</div>
+          <div class="stat-label">Events processed daily</div>
+        </div>
+        <div class="stat">
+          <div class="stat-number">4.8</div>
+          <div class="stat-label">GitHub stars</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pricing" id="pricing">
+    <div class="container">
+      <p class="section-label">BUILD ON YOUR TERMS</p>
+      <h2 class="section-title">Simple, transparent pricing</h2>
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <span class="plan-name">Self-host</span>
+          <div class="pricing-price">$0 <small>/ mo</small></div>
+          <p class="pricing-desc">Free and open-source. Deploy on your own infrastructure with no limits.</p>
+          <a href="#" class="btn-primary">Get started</a>
+          <ul class="plan-features">
+            <li>All core analytics</li>
+            <li>Unlimited events</li>
+            <li>Unlimited users</li>
+            <li>Community support</li>
+          </ul>
+        </div>
+        <div class="pricing-card featured">
+          <span class="plan-name">Cloud</span>
+          <div class="pricing-price">$399 <small>/ mo</small></div>
+          <p class="pricing-desc">Managed MetricHive with no operations overhead.</p>
+          <a href="#" class="btn-primary">Try free for 14 days</a>
+          <ul class="plan-features">
+            <li>Everything in Self-host</li>
+            <li>1M events / mo included</li>
+            <li>SSO & SAML</li>
+            <li>99.9% uptime SLA</li>
+          </ul>
+        </div>
+        <div class="pricing-card">
+          <span class="plan-name">Enterprise</span>
+          <div class="pricing-price">Custom</div>
+          <p class="pricing-desc">For large organizations with advanced security and compliance needs.</p>
+          <a href="#" class="btn-secondary">Contact sales</a>
+          <ul class="plan-features">
+            <li>Everything in Cloud</li>
+            <li>Custom contracts</li>
+            <li>Dedicated support</li>
+            <li>On-premise deployment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="container">
+      <div class="cta-banner-inner">
+        <h2>Start understanding your product today</h2>
+        <p>Join thousands of companies using MetricHive to build better products. No credit card required.</p>
+        <a href="#" class="btn-primary">Get started — free</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#">Analytics</a></li>
+            <li><a href="#">Session recordings</a></li>
+            <li><a href="#">Feature flags</a></li>
+            <li><a href="#">Experiments</a></li>
+            <li><a href="#">Changelog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">API reference</a></li>
+            <li><a href="#">Tutorials</a></li>
+            <li><a href="#">Migration guide</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Press kit</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Partners</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Community</h4>
+          <ul>
+            <li><a href="#">GitHub</a></li>
+            <li><a href="#">Discord</a></li>
+            <li><a href="#">Twitter</a></li>
+            <li><a href="#">YouTube</a></li>
+            <li><a href="#">Stack Overflow</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Pricing</h4>
+          <ul>
+            <li><a href="#">Self-host</a></li>
+            <li><a href="#">Cloud</a></li>
+            <li><a href="#">Enterprise</a></li>
+            <li><a href="#">Nonprofit</a></li>
+            <li><a href="#">Compare plans</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#">Privacy policy</a></li>
+            <li><a href="#">Terms of service</a></li>
+            <li><a href="#">Security</a></li>
+            <li><a href="#">GDPR</a></li>
+            <li><a href="#">DPA</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-bottom-left">
+          <span class="footer-wordmark">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="8" fill="#f7a501"/>
+              <circle cx="10" cy="10" r="5" fill="#23251d"/>
+              <circle cx="10" cy="7" r="2" fill="#f7a501"/>
+            </svg>
+            MetricHive
+          </span>
+          <span class="footer-copyright">&copy; 2026 MetricHive. All rights reserved.</span>
+        </div>
+        <div class="footer-bottom-right">
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
